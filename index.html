@@ -3,224 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sobreviveu | Um site de fã sobre Harry Potter</title>
-  <meta name="description" content="Site de fã sobre Harry Potter: o menino que sobreviveu, Hogwarts erguida em 3D, feitiços que você lança com o mouse ou o dedo, as quatro casas, o Mapa do Maroto e os sete anos sem spoiler do final." />
+  <title>Sobreviveu | A viagem até Hogwarts, um site de fã</title>
+  <meta name="description" content="Site de fã sobre Harry Potter: da Rua dos Alfeneiros ao Salão Principal, passando pelo Beco Diagonal, a Plataforma 9¾ e o lago. Tudo em 3D, com feitiços que você lança com o gesto." />
   <meta property="og:title" content="Sobreviveu | Diga Lumos." />
-  <meta property="og:description" content="Hogwarts sobe da planta, o lago acende e os feitiços saem da ponta do seu dedo. Um site de fã." />
+  <meta property="og:description" content="A viagem até Hogwarts em 3D, com feitiços que saem da ponta do seu dedo. Um site de fã." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0f1c22" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1c22'/%3E%3Cpath d='M11 28V12l5-9 5 9v16z' fill='none' stroke='%23f2f5ea' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M14.4 22v-3.2a1.6 1.6 0 0 1 3.2 0V22z' fill='%23c8322b'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0d0b1a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0b1a'/%3E%3Cpath d='M11 28V12l5-9 5 9v16z' fill='none' stroke='%23fbf3e4' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M14.4 22v-3.2a1.6 1.6 0 0 1 3.2 0V22z' fill='%23ffb24a'/%3E%3C/svg%3E" />
 </head>
 <body class="intro-ativa">
-  <!-- Conceito: "o castelo acende com você". Noite de ardósia azul-esverdeada, luz fria de Lumos, prata de
-       patrono e um vermelho-lacre usado com coragem; Gloock + Hanken Grotesk + Spline Sans Mono.
-       Assinatura: o visitante lança feitiços desenhando o gesto, e a luz da varinha revela o castelo. -->
+  <!-- Conceito: "a viagem até Hogwarts". Um mundo 3D contínuo da Rua dos Alfeneiros ao Mapa do Maroto,
+       cada capítulo com o seu roteiro de cor; Young Serif + Figtree + DM Mono.
+       Assinatura: os feitiços saem do gesto do visitante e acontecem dentro da cena. -->
 
   <div id="loader" aria-hidden="true">
     <span class="js-marca loader-marca"></span>
-    <p class="loader-txt">afinando a varinha</p>
+    <p class="loader-txt">arrumando o malão</p>
     <span class="loader-barra"><i></i></span>
   </div>
 
   <div class="intro" id="intro">
-    <p class="intro-dica"><span>Segure em qualquer lugar</span><span>para dizer <b>Lumos</b></span></p>
+    <p class="intro-olho">Dumbledore apagou todas as luzes da rua</p>
+    <p class="intro-dica">Segure em qualquer lugar<br>para dizer <b>Lumos</b></p>
     <button type="button" class="intro-pular" id="intro-pular">Acender sem segurar</button>
   </div>
 
-  <a class="pular" href="#harry">Pular a abertura</a>
+  <a class="pular" href="#fim">Pular a viagem</a>
 
   <header class="topo">
     <a href="#inicio" class="topo-marca" aria-label="Sobreviveu, voltar ao início"><span class="js-marca"></span><span>Sobreviveu</span></a>
-    <nav class="topo-nav" aria-label="Seções"><ol class="js-secoes"></ol></nav>
-    <p class="topo-pontos" id="pontos"><span class="pt-casa" id="pt-casa">Sem casa</span><b id="pt-n">0</b><span>pontos</span></p>
+    <nav class="topo-nav" aria-label="Capítulos"><ol class="js-caps"></ol></nav>
+    <p class="topo-pontos" id="pontos"><span class="pt-casa" id="pt-casa">Sem casa</span><b id="pt-n">0</b><span class="pt-rot">pontos</span></p>
+    <button class="topo-grimorio" type="button" id="abrir-grimorio">Feitiços</button>
     <button class="topo-menu" type="button" aria-expanded="false" aria-controls="gaveta">Menu</button>
   </header>
-  <div id="gaveta" class="gaveta" hidden><ol class="js-secoes"></ol></div>
+  <div id="gaveta" class="gaveta" hidden><ol class="js-caps"></ol></div>
 
   <main id="inicio">
-    <!-- ===== HERO: planta, castelo, lago ===== -->
-    <section class="jornada" aria-label="Abertura: Hogwarts sobe da planta">
-      <div class="palco">
+    <section class="viagem" id="viagem" aria-label="A viagem até Hogwarts">
+      <div class="palco" id="palco">
         <div id="cena" class="cena" aria-hidden="true"></div>
         <div class="fallback" aria-hidden="true"></div>
         <div class="veu" aria-hidden="true"></div>
-
-        <div class="batida batida-intro">
-          <p class="eyebrow">Um site de fã sobre Harry Potter</p>
-          <h1 class="titulo-hero"><span class="linha"><span>O menino</span></span><span class="linha"><span>que <em>sobreviveu</em></span></span></h1>
-          <p class="hero-sub">Hogwarts desenhada em código, do traço da planta à última janela acesa. Role a página para erguer o castelo.</p>
-          <p class="rolar"><span class="rolar-seta" aria-hidden="true"></span>Role para erguer</p>
-        </div>
-        <div class="batida" data-b="1">
-          <p class="eyebrow">Ato 01 · a planta</p>
-          <h2>Juro solenemente não fazer nada de bom.</h2>
-          <p>Todo castelo começa num desenho. Este é o térreo de Hogwarts, com torre, pátio e escada em caracol. Passe a luz da varinha por cima.</p>
-        </div>
-        <div class="batida" data-b="2">
-          <p class="eyebrow">Ato 02 · a pedra</p>
-          <h2>Mil anos de pedra.</h2>
-          <p>Fundado por Godrico Gryffindor, Helga Hufflepuff, Rowena Ravenclaw e Salazar Slytherin. São 142 escadas, e algumas mudam de lugar quando querem.</p>
-        </div>
-        <div class="batida" data-b="3">
-          <p class="eyebrow">Ato 03 · o lago</p>
-          <h2>Primeiro ano? Pelo lago.</h2>
-          <p>Os alunos novos atravessam o lago em barcos com lanterna. É assim que eles veem o castelo pela primeira vez.</p>
-        </div>
-        <div class="batida batida-final" data-b="4">
-          <p class="eyebrow">Ato 04 · as janelas</p>
-          <h2>Cada janela acesa é uma história.</h2>
-          <p>Desenhe no ar com o mouse apertado, ou toque na varinha no canto da tela, para lançar feitiços pelo site inteiro.</p>
-          <a class="botao" href="#harry">Conhecer o Harry</a>
-        </div>
+        <div class="batidas" id="batidas"></div>
+        <div class="mapa-nomes" id="mapa-nomes"></div>
+        <aside class="ficha" id="ficha" aria-live="polite" hidden></aside>
+        <ol class="trilho" id="trilho" aria-hidden="true"></ol>
+        <p class="dica-pomo" id="dica-pomo" hidden>Clique no Pomo</p>
       </div>
-    </section>
-
-    <!-- ===== 01 O MENINO QUE SOBREVIVEU ===== -->
-    <section id="harry" class="secao harry">
-      <div class="harry-palco">
-        <div class="harry-raio" aria-hidden="true"></div>
-        <div class="harry-texto">
-          <p class="eyebrow">01 · quem é</p>
-          <h2 class="titulo-secao">O menino que sobreviveu</h2>
-          <ol class="historia" id="historia"></ol>
-        </div>
-        <div class="cartas" id="cartas" aria-hidden="true"></div>
-        <blockquote class="fala-hagrid levita"><p>Você é um bruxo, Harry.</p><cite>Rúbeo Hagrid, guardião das chaves e das terras de Hogwarts</cite></blockquote>
-      </div>
-    </section>
-
-    <!-- ===== 02 BECO DIAGONAL ===== -->
-    <section id="beco" class="secao beco">
-      <div class="secao-cab">
-        <p class="eyebrow">02 · Londres, nos fundos do Caldeirão Furado</p>
-        <h2 class="titulo-secao">Três para cima, dois para o lado</h2>
-        <p class="secao-lead">Hagrid bate a ponta do guarda-chuva num tijolo do muro e o Beco Diagonal se abre. Toque três tijolos.</p>
-      </div>
-      <div class="beco-palco">
-        <div class="rua" id="rua"></div>
-        <div class="muro" id="muro" role="group" aria-label="Muro de tijolos. Toque três tijolos para abrir."></div>
-        <p class="muro-conta" id="muro-conta" aria-live="polite">0 de 3</p>
-      </div>
-    </section>
-
-    <!-- ===== 03 FEITIÇOS ===== -->
-    <section id="feiticos" class="secao feiticos">
-      <div class="secao-cab">
-        <p class="eyebrow">03 · aula de feitiços</p>
-        <h2 class="titulo-secao">A varinha escolhe o bruxo</h2>
-        <p class="secao-lead">No computador, desenhe em qualquer espaço vazio da página com o botão apertado. No celular, desenhe dentro do círculo. Cada feitiço vale dez pontos para a sua casa.</p>
-      </div>
-      <div class="aula">
-        <ol class="grimorio" id="grimorio"></ol>
-        <div class="circulo" data-pad aria-label="Círculo de feitiço: desenhe o gesto aqui">
-          <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="78"/><path d="M100 6 V22 M100 178 V194 M6 100 H22 M178 100 H194"/></svg>
-          <p>desenhe aqui</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 04 PLATAFORMA 9¾ ===== -->
-    <section id="expresso" class="secao expresso">
-      <div class="exp-palco">
-        <div class="exp-cab">
-          <p class="eyebrow">04 · King's Cross, 1º de setembro</p>
-          <h2 class="titulo-secao">Plataforma nove e três quartos</h2>
-        </div>
-        <div class="barreira" aria-hidden="true">
-          <span class="placa">9</span><div class="pilar"></div><span class="placa">10</span>
-          <span class="placa placa-magica">9¾</span>
-        </div>
-        <div class="trilho" aria-hidden="true"></div>
-        <div class="trem" id="trem">
-          <div class="locomotiva" aria-hidden="true"></div>
-          <ol class="vagoes" id="vagoes"></ol>
-        </div>
-        <div class="vapor" id="vapor" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- ===== 05 CASAS ===== -->
-    <section id="casas" class="secao casas">
-      <div class="secao-cab">
-        <p class="eyebrow">05 · cerimônia de seleção</p>
-        <h2 class="titulo-secao">Quatro casas, um chapéu velho</h2>
-        <p class="secao-lead">Todo primeiro ano senta no banquinho do Salão Principal e o Chapéu Seletor decide. Ele não erra, mas escuta.</p>
-      </div>
-      <div class="selecao">
-        <div class="chapeu-palco">
-          <div class="chapeu levita" id="chapeu"></div>
-          <p class="chapeu-fala" id="chapeu-fala" aria-live="polite"></p>
-        </div>
-        <div class="banquinho" id="banquinho">
-          <button type="button" class="botao" id="sentar">Sentar no banquinho</button>
-        </div>
-      </div>
-      <ul class="brasoes" id="brasoes"></ul>
-    </section>
-
-    <!-- ===== 06 MAPA DO MAROTO ===== -->
-    <section id="mapa" class="secao mapa">
-      <div class="secao-cab">
-        <p class="eyebrow">06 · Aluado, Rabicho, Almofadinhas e Pontas apresentam</p>
-        <h2 class="titulo-secao">O Mapa do Maroto</h2>
-        <p class="secao-lead">Mostra cada pessoa dentro de Hogwarts, onde ela está e o que está fazendo. Toque num nome para saber quem é.</p>
-      </div>
-      <div class="mapa-corpo">
-        <div class="pergaminho">
-          <svg class="mapa-svg" id="mapa-svg" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
-          <button type="button" class="botao-tinta" id="mapa-jurar">Juro solenemente não fazer nada de bom</button>
-        </div>
-        <div class="ficha" id="ficha" aria-live="polite"></div>
-      </div>
-      <ul class="nomes" id="nomes" aria-label="Personagens no mapa"></ul>
-      <button type="button" class="botao-tinta malfeito" id="mapa-fechar">Malfeito feito</button>
-    </section>
-
-    <!-- ===== 07 SETE ANOS ===== -->
-    <section id="anos" class="secao anos">
-      <div class="teto-palco">
-        <div class="ceus" id="ceus" aria-hidden="true"></div>
-        <div class="velas" id="velas" aria-hidden="true"></div>
-        <div class="ano-cab">
-          <p class="eyebrow">07 · o teto encantado mostra o céu lá fora</p>
-          <h2 class="titulo-secao">Sete anos, sete céus</h2>
-        </div>
-        <div class="ano" id="ano" aria-live="polite"></div>
-        <ol class="anos-nav" id="anos-nav"></ol>
-      </div>
-    </section>
-
-    <!-- ===== 08 QUADRIBOL ===== -->
-    <section id="quadribol" class="secao quadribol">
-      <div class="secao-cab">
-        <p class="eyebrow">08 · o esporte do mundo bruxo</p>
-        <h2 class="titulo-secao">Pegue o Pomo</h2>
-        <p class="secao-lead">Harry virou apanhador no primeiro ano, o mais novo em um século. O Pomo de Ouro vale 150 pontos e encerra o jogo. Tente pegar.</p>
-      </div>
-      <div class="campo-wrap">
-        <div class="campo" id="campo" aria-label="Campo de quadribol. Toque no Pomo de Ouro para pegar.">
-          <svg class="campo-linhas" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
-            <ellipse cx="500" cy="250" rx="490" ry="240"/><path d="M500 10 V490"/><circle cx="500" cy="250" r="40"/>
-            <ellipse cx="500" cy="250" rx="340" ry="170" class="tracejada"/>
-          </svg>
-          <div class="aros aros-e" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="aros aros-d" aria-hidden="true"><i></i><i></i><i></i></div>
-          <button type="button" class="pomo" id="pomo" aria-label="Pomo de Ouro"></button>
-          <p class="placar" id="placar" aria-live="polite">O Pomo está solto</p>
-        </div>
-        <ul class="regras" id="regras"></ul>
-      </div>
+      <div class="ancoras" id="ancoras"></div>
     </section>
   </main>
 
-  <footer class="rodape">
+  <footer class="rodape" id="fim">
     <p class="rodape-fim">Malfeito feito.</p>
-    <a class="botao botao-linha" href="#inicio">Voltar ao castelo</a>
-    <p class="rodape-nota">Site de fã, feito como peça de portfólio. Sem nenhum vínculo com J.K. Rowling, Warner Bros. ou qualquer detentor da marca Harry Potter. Os nomes de personagens, lugares e feitiços pertencem aos seus donos. O castelo, a varinha, o chapéu, o Pomo e todo o resto do visual foram desenhados em código, sem logo oficial, foto ou frame de filme.</p>
+    <p class="rodape-sub">Fim da viagem. Se quiser, volte ao começo e tente pegar o Pomo, ou lance um Patrono no 3º ano.</p>
+    <a class="botao botao-linha" href="#inicio">Voltar à Rua dos Alfeneiros</a>
+    <p class="rodape-nota">Site de fã, feito como peça de portfólio. Sem nenhum vínculo com J.K. Rowling, Warner Bros. ou qualquer detentor da marca Harry Potter. Os nomes de personagens, lugares e feitiços pertencem aos seus donos. Todo o visual (castelo, ruas, trem, chapéu, faixas e letreiros) foi construído em código, sem logo oficial, fonte dos filmes, foto ou frame.</p>
   </footer>
 
+  <div class="selecao" id="selecao" hidden role="dialog" aria-modal="true" aria-label="Cerimônia de seleção">
+    <div class="sel-caixa" id="sel-caixa"></div>
+  </div>
+
+  <div class="grimorio" id="grimorio" hidden role="dialog" aria-modal="true" aria-labelledby="grim-tit">
+    <div class="grim-caixa">
+      <div class="grim-cab"><p class="olho">Livro padrão de feitiços, 1ª série</p><h2 id="grim-tit">Desenhe no ar</h2>
+        <p class="grim-sub">No computador, desenhe com o botão do mouse apertado em qualquer lugar. No celular, use o círculo da varinha. Cada feitiço vale 10 pontos para a sua casa.</p></div>
+      <ol class="grim-lista" id="grim-lista"></ol>
+      <button type="button" class="botao botao-linha" id="fechar-grimorio">Fechar o livro</button>
+    </div>
+  </div>
+
   <button type="button" class="varinha-flutua" id="varinha-flutua" aria-label="Abrir o círculo de feitiço">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L30 10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M8 32 L14 26" stroke="var(--lacre)" stroke-width="5" stroke-linecap="round"/><circle cx="31" cy="9" r="3" fill="var(--patrono)"/></svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L30 10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M8 32 L14 26" stroke="#ffb24a" stroke-width="5" stroke-linecap="round"/><circle cx="31" cy="9" r="3" fill="#bfe9ff"/></svg>
   </button>
   <div class="pad-tela" id="pad-tela" hidden>
     <p class="pad-tit">Desenhe o gesto</p>

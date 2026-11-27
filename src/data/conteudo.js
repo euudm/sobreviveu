@@ -1,119 +1,119 @@
-// Todo o texto do site. Nomes de personagens, lugares e feitiços são os da tradução brasileira.
+// Texto do site. Nomes de personagens, lugares e feitiços seguem a tradução brasileira.
+// Cada capítulo ocupa um trecho da rolagem; cada "batida" entra e sai num intervalo do capítulo (0 a 1).
 
-export const SECOES = [
-  ['harry', 'Harry'], ['beco', 'Beco Diagonal'], ['feiticos', 'Feitiços'], ['expresso', '9¾'],
-  ['casas', 'Casas'], ['mapa', 'Mapa'], ['anos', '7 anos'], ['quadribol', 'Quadribol'],
+export const CAPITULOS = [
+  {
+    id: 'alfeneiros', nav: 'Alfeneiros', peso: 3.2,
+    batidas: [
+      { a: [-1, 0, 0.07, 0.11], olho: 'Capítulo I · Rua dos Alfeneiros, nº 4', h1: ['O menino', 'que sobreviveu'], p: 'Um site de fã sobre Harry Potter. Role a página para fazer a viagem até Hogwarts.' },
+      { a: [0.14, 0.17, 0.3, 0.33], olho: '31 de julho de 1980', h: 'Uma cicatriz em forma de raio', p: 'Lorde Voldemort tentou matar o bebê Harry Potter. O feitiço voltou contra ele. Sobrou uma cicatriz na testa e um apelido que todo o mundo bruxo conhece.' },
+      { a: [0.36, 0.39, 0.5, 0.53], olho: 'Dez anos depois', h: 'O armário sob a escada', p: 'Harry cresce com os tios Válter e Petúnia Dursley e o primo Duda, numa casa onde a palavra magia é proibida. Ninguém conta a ele quem ele é.' },
+      { a: [0.56, 0.59, 0.74, 0.77], olho: 'Tinta verde, lacre vermelho', h: 'As cartas', p: 'Chega uma carta endereçada ao armário. O tio queima. Chegam três, depois doze, depois dezenas pela lareira. As corujas não desistem.' },
+      { a: [0.81, 0.84, 0.94, 0.97], fala: 'Você é um bruxo, Harry.', cite: 'Rúbeo Hagrid, na noite do aniversário de 11 anos' },
+    ],
+  },
+  {
+    id: 'beco', nav: 'Beco Diagonal', peso: 3,
+    batidas: [
+      { a: [0.04, 0.07, 0.2, 0.24], olho: 'Capítulo II · Londres, nos fundos do Caldeirão Furado', h: 'Três para cima, dois para o lado', p: 'Hagrid bate a ponta do guarda-chuva num tijolo do muro. Os tijolos se mexem, encolhem e abrem um arco.' },
+      { a: [0.42, 0.45, 0.56, 0.59], olho: 'Olivaras, desde 382 a.C.', h: 'A varinha escolhe o bruxo', p: 'A do Harry: azevinho, pena de fênix, 28 centímetros. A fênix deu mais uma pena, para uma única outra varinha. O dono dela é conhecido.' },
+      { a: [0.62, 0.65, 0.76, 0.79], olho: 'Madame Malkin, Floreios e Borrões, Empório de Corujas', h: 'A lista do primeiro ano', p: 'Vestes pretas, um chapéu pontudo, um caldeirão de estanho, livros de feitiços. E uma coruja branca como neve, presente do Hagrid: Edwiges.' },
+      { a: [0.82, 0.85, 0.94, 0.97], olho: 'No fim da rua', h: 'Gringotes', p: 'O banco dos bruxos, administrado por duendes, com cofres a quilômetros debaixo da terra. É lá que Harry descobre que os pais deixaram uma fortuna para ele.' },
+    ],
+  },
+  {
+    id: 'kingscross', nav: '9¾', peso: 2.6,
+    batidas: [
+      { a: [0.02, 0.05, 0.14, 0.17], olho: 'Capítulo III · King\'s Cross, 1º de setembro', h: 'Plataforma nove e três quartos', p: 'Entre a plataforma 9 e a 10 há uma barreira de tijolos. É só correr direto contra ela, de preferência sem medo.' },
+      { a: [0.3, 0.34, 0.5, 0.53], olho: 'No carrinho do Harry', h: 'Um malão e uma coruja', p: 'Edwiges vai na gaiola, o malão vai em cima. Quem ensina o caminho é uma família de ruivos com pressa: os Weasley.' },
+      { a: [0.58, 0.62, 0.8, 0.84], olho: '11 horas em ponto', h: 'O Expresso de Hogwarts', p: 'Escarlate, com fumaça e apito. Sai todo ano no dia 1º de setembro e não espera ninguém.' },
+    ],
+  },
+  {
+    id: 'viagem', nav: 'A viagem', peso: 2.6,
+    batidas: [
+      { a: [0.04, 0.08, 0.24, 0.28], olho: 'Capítulo IV · a viagem', h: 'O carrinho de doces', p: 'Feijõezinhos de Todos os Sabores, Sapos de Chocolate, Varinhas de Alcaçuz. Harry compra um pouco de tudo e divide com o Rony, o primeiro amigo que ele faz.' },
+      { a: [0.32, 0.36, 0.52, 0.56], olho: 'Alguém viu um sapo?', h: 'Hermione Granger', p: 'Uma menina de cabelo cheio aparece na cabine procurando o sapo do Neville. Já decorou todos os livros da lista.' },
+      { a: [0.62, 0.66, 0.86, 0.9], olho: 'Ao anoitecer', h: 'Vistam as vestes', p: 'As montanhas ficam roxas, o céu escurece e, lá longe, aparece um castelo com todas as janelas acesas.' },
+    ],
+  },
+  {
+    id: 'lago', nav: 'O lago', peso: 2.6,
+    batidas: [
+      { a: [0.04, 0.08, 0.26, 0.3], olho: 'Capítulo V · o lago', h: 'Primeiro ano? Pelo lago.', p: 'Os alunos novos atravessam o lago de barco, com lanterna. É assim que eles veem Hogwarts pela primeira vez.' },
+      { a: [0.36, 0.4, 0.58, 0.62], olho: 'Escola de Magia e Bruxaria', h: 'Mil anos de pedra', p: 'Fundada por Godrico Gryffindor, Helga Hufflepuff, Rowena Ravenclaw e Salazar Slytherin. São 142 escadas, e algumas mudam de lugar quando querem.' },
+      { a: [0.68, 0.72, 0.88, 0.92], olho: 'A porta de carvalho', h: 'Três batidas', p: 'Hagrid bate três vezes. A professora McGonagall abre a porta, e lá dentro o Salão Principal espera.' },
+    ],
+  },
+  {
+    id: 'salao', nav: 'O Salão', peso: 5,
+    batidas: [
+      { a: [0.02, 0.05, 0.16, 0.19], olho: 'Capítulo VI · o Salão Principal', h: 'Velas no ar, céu no teto', p: 'Centenas de velas flutuam sobre quatro mesas compridas. O teto é enfeitiçado para mostrar o céu lá fora.' },
+      { a: [0.22, 0.25, 0.33, 0.36], olho: 'Grifinória, Lufa-Lufa, Corvinal e Sonserina', h: 'Quatro casas', p: 'Coragem, lealdade, inteligência e ambição. Tem um Pomo de Ouro voando por aqui: pegue e ganhe 150 pontos para a sua casa.' },
+      { a: [0.38, 0.41, 0.55, 0.58], selecao: true },
+      { a: [0.6, 0.62, 2, 3], anos: true },
+    ],
+  },
+  {
+    id: 'mapa', nav: 'O Mapa', peso: 2.8,
+    batidas: [
+      { a: [0.02, 0.05, 0.22, 0.26], olho: 'Capítulo VII · Aluado, Rabicho, Almofadinhas e Pontas apresentam', h: 'O Mapa do Maroto', p: 'Mostra cada pessoa dentro de Hogwarts e onde ela está agora. A tinta só aparece para quem diz a frase.', jurar: true },
+      { a: [0.28, 0.32, 0.9, 0.93], mapa: true },
+      { a: [0.93, 0.96, 2, 3], fala: 'Malfeito feito.', cite: 'E o pergaminho volta a ficar em branco' },
+    ],
+  },
 ];
 
-export const HISTORIA = [
-  { rot: '31 de julho de 1980', t: 'Nasce um Potter', d: 'Filho de Tiago e Lílian, dois bruxos que estavam do lado certo de uma guerra que quase ninguém fora do mundo bruxo percebeu.' },
-  { rot: "Godric's Hollow", t: 'O feitiço que voltou', d: 'Lorde Voldemort tenta matar o bebê. A maldição bate e volta. Sobra uma cicatriz em forma de raio na testa e um apelido que o mundo bruxo inteiro conhece: o menino que sobreviveu.' },
-  { rot: 'Rua dos Alfeneiros, nº 4', t: 'O armário sob a escada', d: 'Dez anos com os tios Válter e Petúnia Dursley e o primo Duda, numa casa onde a palavra magia é proibida. A cama dele fica no armário, junto com as aranhas.' },
-  { rot: 'Tinta verde, lacre vermelho', t: 'As cartas', d: 'Chega uma carta endereçada ao armário. O tio queima. Chegam três, depois doze, depois dezenas pela lareira. O tio foge com a família para uma cabana no meio do mar.' },
-  { rot: 'Meia-noite, 11 anos', t: 'Alguém derruba a porta', d: 'Um gigante de barba, com um bolo amassado no bolso do casaco, entra na cabana e fala a frase que muda tudo.' },
-];
-
-export const LOJAS = [
-  { nome: 'Olivaras', ano: 'desde 382 a.C.', d: 'A varinha escolhe o bruxo. A do Harry: azevinho, pena de fênix, 28 centímetros. E a irmã dela tem dono conhecido.' },
-  { nome: 'Gringotes', ano: 'banco dos bruxos', d: 'Administrado por duendes, com cofres a quilômetros debaixo da terra. Entrar é fácil. Roubar, dizem, é impossível.' },
-  { nome: 'Floreios e Borrões', ano: 'livraria', d: 'Onde se compra a lista de material de cada ano. A do terceiro inclui um livro de monstros que morde.' },
-  { nome: 'Empório de Corujas', ano: 'correio vivo', d: 'Foi aqui que Hagrid comprou Edwiges, a coruja branca, de presente de aniversário.' },
-  { nome: 'Caldeirão Furado', ano: 'a porta de entrada', d: 'Um bar escuro em Londres que os trouxas nem enxergam. Os fundos dão para um muro de tijolos.' },
-];
-
-// gesto: o desenho que o visitante faz. "caminho" é o SVG do gesto no grimório (viewBox 0 0 100 100).
 export const FEITICOS = [
-  { id: 'lumos', nome: 'Lumos', efeito: 'Acende a ponta da varinha. Diga Nox para apagar.', gesto: 'Segure parado', caminho: '', quem: 'O primeiro feitiço que todo aluno tenta à noite.' },
-  { id: 'leviosa', nome: 'Wingardium Leviosa', efeito: 'Faz flutuar o que estiver perto. É girar e sacudir.', gesto: 'Um V, ou um traço para cima', caminho: 'M18 30 L46 78 L84 14', quem: 'Hermione acerta na primeira aula. Rony, não.' },
-  { id: 'expelliarmus', nome: 'Expelliarmus', efeito: 'Arranca a varinha da mão do adversário.', gesto: 'Zigue-zague', caminho: 'M16 22 L78 34 L22 60 L84 78', quem: 'O feitiço de assinatura do Harry.' },
-  { id: 'patronum', nome: 'Expecto Patronum', efeito: 'Conjura um guardião de luz contra dementadores.', gesto: 'Um círculo', caminho: 'M50 14 C 80 14 88 44 86 54 C 82 80 60 88 48 86 C 24 84 12 64 14 48 C 16 28 32 16 50 14', quem: 'O do Harry é um cervo.' },
-  { id: 'accio', nome: 'Accio', efeito: 'Traz um objeto até você.', gesto: 'Um traço para baixo, puxando', caminho: 'M50 12 L50 88', quem: 'Harry treinou uma noite inteira para chamar a vassoura.' },
+  { id: 'lumos', nome: 'Lumos', efeito: 'Acende a ponta da varinha. Segure de novo para Nox.', gesto: 'Segure parado', caminho: '' },
+  { id: 'leviosa', nome: 'Wingardium Leviosa', efeito: 'Faz flutuar cartas, velas, barcos e até o Chapéu.', gesto: 'Um V ou um traço para cima', caminho: 'M18 30 L46 78 L84 14' },
+  { id: 'expelliarmus', nome: 'Expelliarmus', efeito: 'O raio vermelho que desarma. O feitiço de assinatura do Harry.', gesto: 'Zigue-zague', caminho: 'M16 22 L78 34 L22 60 L84 78' },
+  { id: 'patronum', nome: 'Expecto Patronum', efeito: 'Um cervo de luz contra os dementadores. O do Harry é um cervo.', gesto: 'Um círculo', caminho: 'M50 14 C 80 14 88 44 86 54 C 82 80 60 88 48 86 C 24 84 12 64 14 48 C 16 28 32 16 50 14' },
+  { id: 'accio', nome: 'Accio', efeito: 'Traz um objeto até você. Aqui, uma figurinha de Sapo de Chocolate.', gesto: 'Um traço para baixo', caminho: 'M50 12 L50 88' },
 ];
 
-// Cartões de Sapo de Chocolate que o Accio traz
 export const FIGURINHAS = [
   { nome: 'Alvo Dumbledore', d: 'Famoso por derrotar o bruxo das trevas Grindelwald em 1945 e descobrir os doze usos do sangue de dragão.' },
   { nome: 'Merlin', d: 'O bruxo mais famoso de todos os tempos. Dá nome à Ordem de Merlin, a maior honraria bruxa.' },
   { nome: 'Nicolau Flamel', d: 'Alquimista, único fabricante conhecido da Pedra Filosofal. Passou dos seiscentos anos.' },
   { nome: 'Helga Hufflepuff', d: 'Fundadora de Hogwarts. Aceitava qualquer aluno que fosse leal e trabalhador.' },
-  { nome: 'Morgana', d: 'Feiticeira lendária, rival de Merlin. A figurinha que Rony diz já ter seis.' },
-  { nome: 'Rowena Ravenclaw', d: 'Fundadora de Hogwarts. Dizia que o espírito sem limites é o maior tesouro.' },
-];
-
-export const CABINES = [
-  { t: '11 horas em ponto', d: 'O Expresso de Hogwarts sai de King\'s Cross, Londres, todo dia 1º de setembro. Não espera ninguém.' },
-  { t: 'Entre a 9 e a 10', d: 'Para chegar à plataforma é preciso correr direto contra a barreira de tijolos. Com medo, de preferência.' },
-  { t: 'O carrinho de doces', d: 'Feijõezinhos de Todos os Sabores, Sapos de Chocolate e uma Varinha de Alcaçuz. Harry compra um de cada.' },
-  { t: 'A cabine do fundo', d: 'Um ruivo com terra no nariz pede para sentar. É ali que começa a amizade com Rony Weasley.' },
-  { t: 'Alguém viu um sapo?', d: 'Uma menina de cabelo cheio aparece procurando o sapo do Neville. Ela já leu todos os livros da lista.' },
+  { nome: 'Morgana', d: 'Feiticeira lendária. A figurinha que Rony diz já ter umas seis.' },
+  { nome: 'Rowena Ravenclaw', d: 'Fundadora de Hogwarts. Para ela, o espírito sem limites era o maior tesouro.' },
 ];
 
 export const CASAS = [
-  { id: 'grifinoria', nome: 'Grifinória', fundador: 'Godrico Gryffindor', valor: 'Coragem, ousadia e cavalheirismo', cores: 'Escarlate e dourado', animal: 'Leão', diretor: 'Minerva McGonagall', fantasma: 'Nick Quase Sem Cabeça', c1: '#b3262c', c2: '#e3b450' },
-  { id: 'sonserina', nome: 'Sonserina', fundador: 'Salazar Slytherin', valor: 'Ambição, astúcia e determinação', cores: 'Verde e prata', animal: 'Serpente', diretor: 'Severo Snape', fantasma: 'Barão Sangrento', c1: '#1d5b43', c2: '#c3cbcf' },
-  { id: 'corvinal', nome: 'Corvinal', fundador: 'Rowena Ravenclaw', valor: 'Inteligência, sabedoria e criatividade', cores: 'Azul e bronze', animal: 'Águia', diretor: 'Fílio Flitwick', fantasma: 'Dama Cinzenta', c1: '#1f3f7a', c2: '#c08a52' },
-  { id: 'lufalufa', nome: 'Lufa-Lufa', fundador: 'Helga Hufflepuff', valor: 'Lealdade, paciência e trabalho duro', cores: 'Amarelo e preto', animal: 'Texugo', diretor: 'Pomona Sprout', fantasma: 'Frei Gorducho', c1: '#e7b53b', c2: '#1d1b17' },
+  { id: 'grifinoria', nome: 'Grifinória', valor: 'Coragem e ousadia', c1: '#c8202c' },
+  { id: 'sonserina', nome: 'Sonserina', valor: 'Ambição e astúcia', c1: '#1a8a5a' },
+  { id: 'corvinal', nome: 'Corvinal', valor: 'Inteligência e criatividade', c1: '#2a5ad0' },
+  { id: 'lufalufa', nome: 'Lufa-Lufa', valor: 'Lealdade e trabalho duro', c1: '#f0b42a' },
 ];
 
-// cada resposta soma ponto para uma casa: g, s, c, l
 export const PERGUNTAS = [
-  {
-    p: 'No Expresso, sai fumaça da cabine ao lado. Você:',
-    r: [['Entra primeiro, depois pensa', 'g'], ['Chama todo mundo e organiza a saída', 'l'], ['Quer saber de onde veio a fumaça', 'c'], ['Aproveita e fica com a melhor cabine', 's']],
-  },
-  {
-    p: 'Meia-noite na biblioteca. Você está:',
-    r: [['Estudando para a prova de amanhã', 'c'], ['Na Seção Restrita, porque alguém precisa', 'g'], ['Planejando como virar monitor', 's'], ['Ajudando um amigo com a lição', 'l']],
-  },
-  {
-    p: 'Uma porta trancada no terceiro andar. Proibido entrar.',
-    r: [['Só vou se meus amigos forem junto', 'l'], ['Quem souber o que tem ali manda no castelo', 's'], ['Alohomora, agora', 'g'], ['Primeiro descubro o que tem lá dentro', 'c']],
-  },
-];
-
-export const FALAS_CHAPEU = {
-  ocioso: 'Mil anos na cabeça de todo aluno de Hogwarts. Senta aí que eu vejo onde você fica.',
-  pensando: ['Hum. Difícil. Muito difícil.', 'Tem coragem aqui, isso eu vejo.', 'E uma vontade de provar alguma coisa...'],
-  final: 'O Chapéu leva em conta o que você escolhe. Pergunte ao Harry.',
-};
-
-// x, y no mapa (viewBox 0 0 1000 1000); "rota" é o caminho que as pegadas fazem
-export const PERSONAGENS = [
-  { id: 'harry', nome: 'Harry Potter', casa: 'Grifinória', onde: 'Torre da Grifinória', d: 'O menino que sobreviveu. Apanhador da Grifinória, dono da coruja Edwiges e péssimo em ficar quieto quando alguma coisa está errada.', frase: '', rota: 'M690 250 C 640 330 560 360 520 430 S 470 560 430 600' },
-  { id: 'hermione', nome: 'Hermione Granger', casa: 'Grifinória', onde: 'Biblioteca', d: 'Filha de dentistas trouxas e a bruxa mais brilhante da turma. Resolve numa tarde o que muita gente leva o ano inteiro para entender.', frase: 'É Levi-ô-sa, não Levio-sá.', rota: 'M300 300 C 330 340 300 380 340 410 S 400 400 420 360' },
-  { id: 'rony', nome: 'Rony Weasley', casa: 'Grifinória', onde: 'Salão Principal', d: 'Sexto de sete irmãos, dono do rato Perebas, imbatível no xadrez de bruxo. O primeiro amigo que o Harry fez.', frase: 'Sigam as aranhas? Por que não podiam ser borboletas?', rota: 'M470 470 C 520 500 560 470 600 500 S 640 560 590 600' },
-  { id: 'dumbledore', nome: 'Alvo Dumbledore', casa: 'Grifinória', onde: 'Gabinete do diretor', d: 'Diretor de Hogwarts. Dizem que é o único bruxo que Voldemort sempre temeu. Gosta de meias de lã e de doce de limão.', frase: 'É preciso coragem para enfrentar os inimigos, e a mesma coragem para enfrentar os amigos.', rota: 'M520 200 C 540 240 500 270 520 300' },
-  { id: 'hagrid', nome: 'Rúbeo Hagrid', casa: 'Grifinória', onde: 'Cabana, na orla da Floresta', d: 'Guarda-caça e guardião das chaves. Meio gigante, com um coração do mesmo tamanho e um fraco por criatura perigosa.', frase: 'Você é um bruxo, Harry.', rota: 'M140 760 C 190 720 230 760 270 720 S 320 660 360 690' },
-  { id: 'snape', nome: 'Severo Snape', casa: 'Sonserina', onde: 'Masmorras', d: 'Mestre de Poções e diretor da Sonserina. Não esconde que não suporta o Harry. Talvez esconda outras coisas.', frase: 'Fama não é tudo.', rota: 'M760 640 C 720 680 760 720 720 760 S 640 780 620 740' },
-  { id: 'mcgonagall', nome: 'Minerva McGonagall', casa: 'Grifinória', onde: 'Sala de Transfiguração', d: 'Vice-diretora, diretora da Grifinória e animaga: vira uma gata malhada. Rígida, justa e torcedora fanática de quadribol.', frase: '', rota: 'M820 420 C 780 450 800 500 760 520' },
-  { id: 'neville', nome: 'Neville Longbottom', casa: 'Grifinória', onde: 'Estufas', d: 'Esquecido, gentil e um gênio em Herbologia. Quase todo mundo subestima o Neville. Quase todo mundo erra.', frase: 'Alguém viu o meu sapo?', rota: 'M180 470 C 220 500 210 540 250 560' },
-  { id: 'draco', nome: 'Draco Malfoy', casa: 'Sonserina', onde: 'Sala comunal da Sonserina', d: 'Rival do Harry desde a primeira conversa, no Beco Diagonal. Filho de Lúcio Malfoy e muito orgulhoso disso.', frase: 'Meu pai vai saber disso.', rota: 'M840 760 C 800 720 840 690 800 650' },
-  { id: 'sirius', nome: 'Sirius Black', casa: 'Grifinória', onde: 'Perto do Salgueiro Lutador', d: 'Fugiu de Azkaban, a prisão de onde ninguém foge. E, segundo os jornais, está atrás do Harry.', frase: '', rota: 'M90 300 C 120 340 90 380 130 410' },
-  { id: 'voldemort', nome: 'Lorde Voldemort', casa: 'Sonserina', onde: 'Fora do mapa', d: 'Aquele-Que-Não-Deve-Ser-Nomeado. Nasceu Tom Servolo Riddle e estudou em Hogwarts. No mapa, as pegadas dele não aparecem.', frase: 'Não existe bem nem mal. Existe o poder.', rota: '' },
-];
-
-export const LUGARES_MAPA = [
-  { t: 'Torre da Grifinória', x: 690, y: 215 }, { t: 'Biblioteca', x: 300, y: 270 },
-  { t: 'Salão Principal', x: 520, y: 455 }, { t: 'Gabinete do diretor', x: 520, y: 175 },
-  { t: 'Masmorras', x: 720, y: 800 }, { t: 'Estufas', x: 200, y: 445 },
-  { t: 'Transfiguração', x: 835, y: 395 }, { t: 'Cabana do Hagrid', x: 150, y: 800 },
-  { t: 'Salgueiro Lutador', x: 95, y: 270 }, { t: 'Floresta Proibida', x: 100, y: 930 },
-  { t: 'Sala Precisa', x: 400, y: 640, oculto: true },
+  { p: 'No Expresso, sai fumaça da cabine ao lado. Você:', r: [['Entra primeiro, depois pensa', 'g'], ['Chama todo mundo e organiza a saída', 'l'], ['Quer saber de onde veio a fumaça', 'c'], ['Aproveita e fica com a melhor cabine', 's']] },
+  { p: 'Meia-noite na biblioteca. Você está:', r: [['Estudando para a prova de amanhã', 'c'], ['Na Seção Restrita, porque alguém precisa', 'g'], ['Planejando como virar monitor', 's'], ['Ajudando um amigo com a lição', 'l']] },
+  { p: 'Uma porta trancada no terceiro andar. Proibido entrar.', r: [['Só vou se meus amigos forem junto', 'l'], ['Quem souber o que tem ali manda no castelo', 's'], ['Alohomora, agora', 'g'], ['Primeiro descubro o que tem lá dentro', 'c']] },
 ];
 
 export const ANOS = [
-  { n: 1, livro: 'A Pedra Filosofal', ceu: 'limpo', mom: 'Um trasgo no banheiro', d: 'Harry descobre o mundo bruxo, vira apanhador já no primeiro ano e ganha dois amigos de uma vez. O trasgo no banheiro resolve o que faltava entre Rony e Hermione.', det: 'O Espelho de Ojesed mostra o que você mais deseja.' },
-  { n: 2, livro: 'A Câmara Secreta', ceu: 'tempestade', mom: 'Uma voz dentro das paredes', d: 'Só o Harry escuta. Alunos aparecem petrificados pelos corredores, e uma frase escrita na parede avisa que a Câmara foi aberta.', det: 'Dobby, o elfo doméstico, tenta salvar o Harry do jeito mais atrapalhado possível.' },
-  { n: 3, livro: 'O Prisioneiro de Azkaban', ceu: 'nevoa', mom: 'Os dementadores chegam', d: 'Um prisioneiro fugiu de Azkaban e os guardas da prisão cercam o castelo. O Harry aprende um feitiço que nem bruxo adulto consegue.', det: 'Desenhe um círculo e lance Expecto Patronum para limpar a neblina.' },
-  { n: 4, livro: 'O Cálice de Fogo', ceu: 'neve', mom: 'O Cálice escolhe um quarto nome', d: 'O Torneio Tribruxo deveria ter três campeões, um de cada escola. O Cálice de Fogo solta mais um papel. Nele está escrito Harry Potter.', det: 'Baile de Inverno no Salão Principal, com o teto nevando.' },
-  { n: 5, livro: 'A Ordem da Fênix', ceu: 'chumbo', mom: 'Uma armada de alunos', d: 'O Ministério nega tudo e uma professora nova controla o castelo com decretos. O Harry passa a ensinar defesa escondido, na Sala Precisa.', det: 'Moedas falsas avisam a hora do próximo encontro.' },
-  { n: 6, livro: 'O Enigma do Príncipe', ceu: 'crepusculo', mom: 'Um livro todo rabiscado', d: 'Um exemplar velho de Poções, cheio de anotações de um tal Príncipe Mestiço, vira o Harry no melhor aluno da sala. Dumbledore começa a mostrar o passado de Tom Riddle.', det: 'Felix Felicis, a sorte líquida, num frasco do tamanho de um dedo.' },
-  { n: 7, livro: 'As Relíquias da Morte', ceu: 'escuro', mom: 'Desta vez, sem escola', d: 'Harry, Rony e Hermione partem sozinhos. O que acontece daqui para frente o livro conta muito melhor do que a gente.', det: 'Não vamos estragar. Vá ler.' },
+  { n: 1, livro: 'a Pedra Filosofal', mom: 'Um trasgo no banheiro', d: 'Harry vira apanhador já no primeiro ano e ganha dois amigos de uma vez. O trasgo resolve o que faltava entre Rony e Hermione.' },
+  { n: 2, livro: 'a Câmara Secreta', mom: 'Uma voz dentro das paredes', d: 'Só o Harry escuta. Alunos aparecem petrificados, e uma frase escrita na parede avisa que a Câmara foi aberta.' },
+  { n: 3, livro: 'o Prisioneiro de Azkaban', mom: 'Os dementadores chegam', d: 'A neblina toma o castelo. Desenhe um círculo para lançar Expecto Patronum e limpar o teto.' },
+  { n: 4, livro: 'o Cálice de Fogo', mom: 'O Cálice escolhe um quarto nome', d: 'O Torneio Tribruxo deveria ter três campeões. O Cálice de Fogo solta mais um papel. Nele está escrito Harry Potter.' },
+  { n: 5, livro: 'a Ordem da Fênix', mom: 'Uma armada de alunos', d: 'O Ministério nega tudo e uma professora nova controla o castelo com decretos. Harry ensina defesa escondido, na Sala Precisa.' },
+  { n: 6, livro: 'o Enigma do Príncipe', mom: 'Um livro todo rabiscado', d: 'Um exemplar velho de Poções, cheio de anotações de um tal Príncipe Mestiço, vira o Harry no melhor aluno da sala.' },
+  { n: 7, livro: 'as Relíquias da Morte', mom: 'Desta vez, sem escola', d: 'Harry, Rony e Hermione partem sozinhos. O que acontece daqui para frente, o livro conta muito melhor do que a gente.' },
 ];
 
-export const QUADRIBOL = [
-  ['3', 'Artilheiros', 'passam a goles e marcam 10 pontos por aro'],
-  ['2', 'Batedores', 'rebatem os balaços para longe do time'],
-  ['1', 'Goleiro', 'defende os três aros'],
-  ['1', 'Apanhador', 'só tem um trabalho: pegar o Pomo de Ouro'],
+export const PERSONAGENS = [
+  { id: 'harry', nome: 'Harry Potter', casa: 'Grifinória', d: 'O menino que sobreviveu. Apanhador da Grifinória, dono da coruja Edwiges e péssimo em ficar quieto quando alguma coisa está errada.' },
+  { id: 'hermione', nome: 'Hermione Granger', casa: 'Grifinória', d: 'Filha de dentistas trouxas e a bruxa mais brilhante da turma. Vive na biblioteca e quase sempre tem razão.' },
+  { id: 'rony', nome: 'Rony Weasley', casa: 'Grifinória', d: 'Sexto de sete irmãos, dono do rato Perebas, imbatível no xadrez de bruxo. O primeiro amigo que o Harry fez.' },
+  { id: 'dumbledore', nome: 'Alvo Dumbledore', casa: 'Grifinória', d: 'Diretor de Hogwarts. Dizem que é o único bruxo que Voldemort sempre temeu.' },
+  { id: 'hagrid', nome: 'Rúbeo Hagrid', casa: 'Grifinória', d: 'Guarda-caça e guardião das chaves. Meio gigante, com um coração do mesmo tamanho e um fraco por criatura perigosa.' },
+  { id: 'snape', nome: 'Severo Snape', casa: 'Sonserina', d: 'Mestre de Poções e diretor da Sonserina. Não esconde que não suporta o Harry. Talvez esconda outras coisas.' },
+  { id: 'mcgonagall', nome: 'Minerva McGonagall', casa: 'Grifinória', d: 'Vice-diretora, diretora da Grifinória e animaga: vira uma gata malhada. Talvez você já tenha visto uma no muro da Rua dos Alfeneiros.' },
+  { id: 'neville', nome: 'Neville Longbottom', casa: 'Grifinória', d: 'Esquecido, gentil e um gênio em Herbologia. Quase todo mundo subestima o Neville. Quase todo mundo erra.' },
+  { id: 'draco', nome: 'Draco Malfoy', casa: 'Sonserina', d: 'Rival do Harry desde a primeira conversa. Filho de Lúcio Malfoy e muito orgulhoso disso.' },
+  { id: 'sirius', nome: 'Sirius Black', casa: 'Grifinória', d: 'Fugiu de Azkaban, a prisão de onde ninguém foge. E, segundo os jornais, está atrás do Harry.' },
+  { id: 'voldemort', nome: 'Lorde Voldemort', casa: 'Sonserina', d: 'Aquele-Que-Não-Deve-Ser-Nomeado. Nasceu Tom Servolo Riddle e estudou em Hogwarts. No mapa, as pegadas dele não aparecem.' },
 ];
